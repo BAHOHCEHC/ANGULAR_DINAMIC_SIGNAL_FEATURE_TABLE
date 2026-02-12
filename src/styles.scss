@@ -1,0 +1,31 @@
+@use './styles/variables' as var;
+
+:root {
+    --primary-color: #{var.$primary-color};
+    --secondary-color: #{var.$secondary-color};
+    --text-color: #{var.$text-color};
+    --bg-color: #{var.$bg-color};
+    --border-color: #{var.$border-color};
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    line-height: 1.5;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    margin-block-end: 1rem;
+}

@@ -1,0 +1,9 @@
+<header class="app-header">
+  <h1 class="app-header__title">NFL Team Statistics</h1>
+</header>
+
+<main class="app-main">
+  @if (teamsData()) {
+  <app-nfl-table [data]="teamsData()" (pageChange)="onPageChange($event)" />
+  }
+</main>

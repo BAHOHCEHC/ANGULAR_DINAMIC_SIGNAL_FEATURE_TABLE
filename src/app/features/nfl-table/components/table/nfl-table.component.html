@@ -1,0 +1,127 @@
+<div class="nfl-table-container">
+  <div class="nfl-table-header">
+    <div class="nfl-table-controls">
+      <input
+        class="nfl-table-controls__search"
+        type="text"
+        placeholder="Search teams..."
+        [ngModel]="searchTerm()"
+        (ngModelChange)="onSearch($event)"
+      />
+
+      <div class="nfl-table-controls__page-size">
+        <label for="pageSize">Items per page:</label>
+        <select
+          id="pageSize"
+          [value]="pageSize()"
+          (change)="onPageSizeChange($event)"
+        >
+          @for (option of pageSizeOptions; track option) {
+            <option [value]="option">{{ option }}</option>
+          }
+        </select>
+      </div>
+    </div>
+  </div>
+
+  @if (loading()) {
+    <div class="nfl-table-status nfl-table-status--loading">
+      Loading data...
+    </div>
+  } @else if (error()) {
+    <div class="nfl-table-status nfl-table-status--error">
+      {{ error() }}
+    </div>
+  } @else if (teams().length === 0) {
+    <div class="nfl-table-status nfl-table-status--empty">
+      No teams found.
+    </div>
+  } @else {
+    <div class="nfl-table-wrapper">
+      <table class="nfl-table">
+        <thead class="nfl-table__head">
+          <tr class="nfl-table__row">
+            <th class="nfl-table__cell nfl-table__cell--header">Logo</th>
+            <th
+              class="nfl-table__cell nfl-table__cell--header nfl-table__cell--sortable"
+              (click)="onSort('fullName')"
+            >
+              Team
+            </th>
+            <th
+              class="nfl-table__cell nfl-table__cell--header nfl-table__cell--sortable"
+              (click)="onSort('wins')"
+            >
+              Record (W-L-T)
+            </th>
+            <th
+              class="nfl-table__cell nfl-table__cell--header nfl-table__cell--sortable"
+              (click)="onSort('rank')"
+            >
+              Rank / Division
+            </th>
+            <th class="nfl-table__cell nfl-table__cell--header">Status</th>
+          </tr>
+        </thead>
+        <tbody class="nfl-table__body">
+          @for (team of teams(); track team.id) {
+            <tr class="nfl-table__row">
+              <td class="nfl-table__cell">
+                <app-team-logo-cell
+                  [logoUrl]="team.logo"
+                  [teamName]="team.name"
+                />
+              </td>
+              <td class="nfl-table__cell">
+                <app-team-name-cell
+                  [name]="team.name"
+                  [fullName]="team.fullName"
+                />
+              </td>
+              <td class="nfl-table__cell">
+                <app-team-stats-cell
+                  [wins]="team.wins"
+                  [losses]="team.losses"
+                  [ties]="team.ties"
+                  [lastFive]="team.lastFive"
+                />
+              </td>
+              <td class="nfl-table__cell">
+                <app-team-rank-cell
+                  [rank]="team.rank"
+                  [conference]="team.conference"
+                  [division]="team.division"
+                />
+              </td>
+              <td class="nfl-table__cell">
+                <app-playoff-status-cell [status]="team.playoffStatus" />
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+
+    <div class="nfl-pagination">
+      <button
+        class="nfl-pagination__button"
+        [disabled]="currentPage() === 1"
+        (click)="onPageChange(currentPage() - 1)"
+      >
+        Previous
+      </button>
+
+      <div class="nfl-pagination__info">
+        Page {{ currentPage() }} of {{ totalPages() }}
+      </div>
+
+      <button
+        class="nfl-pagination__button"
+        [disabled]="currentPage() === totalPages()"
+        (click)="onPageChange(currentPage() + 1)"
+      >
+        Next
+      </button>
+    </div>
+  }
+</div>

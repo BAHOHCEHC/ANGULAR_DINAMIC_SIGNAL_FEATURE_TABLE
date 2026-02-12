@@ -1,0 +1,145 @@
+@use '../../../../../styles/variables' as var;
+
+.nfl-table-container {
+    padding: 2rem;
+    background-color: var(--white);
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    margin: 1rem;
+}
+
+.nfl-table-header {
+    margin-block-end: 1.5rem;
+}
+
+.nfl-table-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+
+    &__search {
+        padding: 0.5rem 1rem;
+        border: 1px solid var(--border-color);
+        border-radius: 4px;
+        flex: 1;
+        min-inline-size: 200px;
+        font-size: 1rem;
+
+        &:focus {
+            outline: none;
+            border-color: var(--primary-color);
+        }
+    }
+
+    &__page-size {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+
+        select {
+            padding: 0.4rem;
+            border-radius: 4px;
+            border: 1px solid var(--border-color);
+        }
+    }
+}
+
+.nfl-table-wrapper {
+    overflow-x: auto;
+}
+
+.nfl-table {
+    inline-size: 100%;
+    border-collapse: collapse;
+    text-align: start;
+
+    &__head {
+        background-color: #f8f9fa;
+        border-block-end: 2px solid var(--primary-color);
+    }
+
+    &__cell {
+        padding: 1rem;
+        border-block-end: 1px solid var(--border-color);
+
+        &--header {
+            font-weight: 700;
+            color: #444;
+            white-space: nowrap;
+        }
+
+        &--sortable {
+            cursor: pointer;
+            user-select: none;
+
+            &:hover {
+                background-color: #eee;
+            }
+
+            &::after {
+                content: ' ↕';
+                font-size: 0.8rem;
+                opacity: 0.5;
+            }
+        }
+    }
+
+    &__row {
+        &:hover {
+            background-color: #fcfcfc;
+        }
+    }
+}
+
+.nfl-table-status {
+    padding: 3rem;
+    text-align: center;
+    font-size: 1.2rem;
+    color: #666;
+
+    &--loading {
+        color: var(--primary-color);
+    }
+
+    &--error {
+        color: var(--danger-color);
+    }
+}
+
+.nfl-pagination {
+    margin-block-start: 1.5rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 1.5rem;
+
+    &__button {
+        padding: 0.5rem 1.5rem;
+        border: 1px solid var(--primary-color);
+        background-color: var(--white);
+        color: var(--primary-color);
+        border-radius: 4px;
+        cursor: pointer;
+        font-weight: 600;
+        transition: all 0.2s;
+
+        &:hover:not(:disabled) {
+            background-color: var(--primary-color);
+            color: var(--white);
+        }
+
+        &:disabled {
+            border-color: #ccc;
+            color: #ccc;
+            cursor: not-allowed;
+        }
+    }
+
+    &__info {
+        font-size: 0.9rem;
+        font-weight: 500;
+        color: #555;
+    }
+}
